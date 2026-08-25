@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DevOps Incident Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DevOps Incident Management</h1>
+        <p>Monitor and manage production incidents</p>
+    </header>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Total Incidents</h3>
+            <p id="total">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Open Incidents</h3>
+            <p id="open">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Critical Incidents</h3>
+            <p id="critical">0</p>
+        </div>
+
+    </section>
+
+    <section class="create-section">
+
+        <h2>Create Incident</h2>
+
+        <input
+            type="text"
+            id="title"
+            placeholder="Incident title"
+        >
+
+        <select id="severity">
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+            <option value="CRITICAL">CRITICAL</option>
+        </select>
+
+        <input
+            type="text"
+            id="service"
+            placeholder="Service name"
+        >
+
+        <textarea
+            id="description"
+            placeholder="Incident description"
+        ></textarea>
+
+        <button onclick="createIncident()">
+            Create Incident
+        </button>
+
+    </section>
+
+    <section>
+
+        <h2>Incident List</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Severity</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="incidentTable">
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
